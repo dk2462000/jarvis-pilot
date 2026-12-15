@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#091326" />
+      <stop offset="55%" stop-color="#0d1e38" />
+      <stop offset="100%" stop-color="#07111f" />
+    </linearGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#67e8f9" />
+      <stop offset="50%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#a5f3fc" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#bg)" />
+  <rect x="2" y="2" width="124" height="124" rx="28" fill="none" stroke="#22d3ee" stroke-opacity="0.24" stroke-width="2" />
+  <circle cx="64" cy="64" r="44" fill="none" stroke="#0891b2" stroke-opacity="0.28" stroke-width="2" />
+  <path d="M 28 48 A 40 40 0 0 1 92 36" fill="none" stroke="url(#arc)" stroke-width="5.5" stroke-linecap="round" />
+  <path d="M 100 78 A 40 40 0 0 1 36 92" fill="none" stroke="url(#arc)" stroke-width="5.5" stroke-linecap="round" />
+  <circle cx="64" cy="64" r="26" fill="none" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="2" stroke-dasharray="10 8" />
+  <path fill="url(#core)" d="M64 31 L88 86 L64 74 L40 86 Z" />
+  <path fill="#0ea5e9" fill-opacity="0.9" d="M64 46 L76 77 L64 71 Z" />
+</svg>

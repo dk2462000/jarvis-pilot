@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Jarvis Pilot HUD</title>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';style-src 'self' 'unsafe-inline'"
+    />
+    <link rel="stylesheet" href="label.css" />
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+      }
+      div {
+        position: absolute;
+        box-sizing: border-box;
+      }
+      .box {
+        border: 2.5px solid #22d3ee;
+        border-radius: 10px;
+        box-shadow:
+          0 0 0 2px #09132699,
+          0 0 18px #22d3ee55,
+          inset 0 0 14px #06b6d41c;
+        background: #06b6d412;
+      }
+    </style>
+  </head>
+  <body>
+    <script src="label.js"></script>
+    <script src="hud-overlay.js"></script>
+  </body>
+</html>

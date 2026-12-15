@@ -1,0 +1,132 @@
+{
+  "name": "jarvis-pilot",
+  "productName": "Jarvis Pilot",
+  "version": "1.0.0",
+  "description": "Voice and text HUD copilot for desktop automation",
+  "author": "Deep Kapadia",
+  "main": "app/main.js",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "test": "node --test",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "smoke": "node scripts/start.js scripts/smoke.js",
+    "check": "prettier --check app scripts test package.json && node --test",
+    "dist:linux": "electron-builder --linux tar.gz --x64",
+    "test:chatgpt": "node scripts/start.js scripts/check-chatgpt.js",
+    "test:gemini": "node scripts/check-gemini.js",
+    "test:local": "node scripts/start.js scripts/check-local.js",
+    "verify:mac": "bash scripts/verify-mac.sh",
+    "assets": "node scripts/assets.js",
+    "demo:video": "node scripts/start.js scripts/demo-video.js",
+    "screenshots": "node scripts/start.js scripts/screenshots.js"
+  },
+  "build": {
+    "appId": "com.jarvispilot.desktop",
+    "copyright": "Copyright © 2026 Deep Kapadia",
+    "files": [
+      "app/**",
+      "assets/**",
+      "!node_modules/@tesseract.js-data/eng/4.0.0/**"
+    ],
+    "npmRebuild": false,
+    "mac": {
+      "target": [
+        "zip",
+        "dmg"
+      ],
+      "hardenedRuntime": true,
+      "entitlements": "packaging/entitlements.mac.plist",
+      "entitlementsInherit": "packaging/entitlements.mac.plist",
+      "signIgnore": [
+        "\\.(pak|bin|dat|car|asar|icns)$"
+      ],
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Jarvis Pilot listens while voice control is active."
+      },
+      "files": [
+        "app/**",
+        "assets/**",
+        "!node_modules/@tesseract.js-data/eng/4.0.0/**",
+        "!node_modules/@koromix/koffi-win32-*/**",
+        "!node_modules/@koromix/koffi-linux-*/**"
+      ]
+    },
+    "win": {
+      "target": [
+        "zip",
+        "nsis"
+      ],
+      "files": [
+        "app/**",
+        "assets/**",
+        "!node_modules/@tesseract.js-data/eng/4.0.0/**",
+        "!node_modules/@koromix/koffi-darwin-*/**",
+        "!node_modules/@koromix/koffi-linux-*/**"
+      ]
+    },
+    "icon": "assets/icon.png",
+    "afterPack": "./scripts/verify-package.js",
+    "linux": {
+      "target": [
+        "tar.gz"
+      ],
+      "category": "Utility",
+      "executableName": "jarvis-pilot",
+      "files": [
+        "app/**",
+        "assets/**",
+        "!node_modules/@tesseract.js-data/eng/4.0.0/**",
+        "!node_modules/koffi/**",
+        "!node_modules/@koromix/**"
+      ],
+      "extraResources": [
+        "packaging/omarchy/jarvis-pilot.lua",
+        "assets/icon.png"
+      ]
+    },
+    "artifactName": "JarvisPilot-${version}-${os}-${arch}.${ext}",
+    "extraResources": [
+      "LICENSE"
+    ],
+    "compression": "normal",
+    "toolsets": {
+      "nsis": "1.2.1"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "packElevateHelper": false,
+      "artifactName": "JarvisPilot-${version}-win-${arch}-Setup.exe"
+    }
+  },
+  "devDependencies": {
+    "@electron/asar": "3.4.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "electron": "40.10.2",
+    "electron-builder": "^26.18.0",
+    "prettier": "^3.10.3"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
+    "koffi": "^3.5.0",
+    "tesseract-wasm": "0.11.0",
+    "ws": "^8.23.2"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dk2462000/jarvis-pilot.git"
+  },
+  "homepage": "https://github.com/dk2462000/jarvis-pilot",
+  "bugs": {
+    "url": "https://github.com/dk2462000/jarvis-pilot/issues"
+  },
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "overrides": {
+    "tar": "8.1.8",
+    "minimatch@>=7": "11.0.13"
+  }
+}

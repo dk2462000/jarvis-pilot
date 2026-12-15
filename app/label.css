@@ -1,0 +1,47 @@
+.label {
+  filter: drop-shadow(0 2px 6px #02081499);
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+/* Leave the target readable. The reticle tip ends at the exact coordinate. */
+.label::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  bottom: 0;
+  width: 18px;
+  height: 33px;
+  background: linear-gradient(180deg, #22d3ee, #0284c7);
+  clip-path: polygon(0 68%, 38% 68%, 38% 0, 62% 0, 62% 68%, 100% 68%, 50% 100%);
+}
+.label.below::before {
+  bottom: auto;
+  top: 0;
+  transform: rotate(180deg);
+}
+.label span,
+.box span,
+.line span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font: 600 16px/1.4 system-ui;
+  color: #e0f2fe;
+  border-radius: 12px;
+  border: 1.5px solid #22d3ee;
+  padding: 7px 14px;
+  box-shadow:
+    0 6px 22px #02081499,
+    0 0 14px #06b6d444;
+  background: #091326ee;
+  width: max-content;
+  max-width: 36vw;
+  max-height: calc(100vh - 16px);
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+.box span {
+  transform: translateY(-112%);
+}
